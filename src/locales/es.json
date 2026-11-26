@@ -152,11 +152,11 @@
     "items": {
       "solasstec": {
         "title": "Desarrollador de Software Junior",
-        "period": "08-2026 - Actualidad",
-        "description": "Mantengo y evoluciono sistemas usados por organismos públicos, con Next.js en el front-end y NestJS en el back-end.",
+        "period": "08-2026 - 12-2026",
+        "description": "Mantuve y evolucioné sistemas usados por organismos públicos, con Next.js en el front-end y NestJS en el back-end.",
         "achievements": [
-          "Desarrollo y mantengo funcionalidades de estos sistemas.",
-          "Refactorizo código para hacerlo más legible, organizado, rápido y fácil de mantener."
+          "Desarrollé y mantuve funcionalidades de estos sistemas.",
+          "Refactoricé código para hacerlo más legible, organizado, rápido y fácil de mantener."
         ]
       },
       "dgComputer": {

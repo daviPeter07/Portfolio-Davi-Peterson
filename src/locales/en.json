@@ -152,11 +152,11 @@
     "items": {
       "solasstec": {
         "title": "Junior Software Developer",
-        "period": "08-2026 - Present",
-        "description": "I maintain and evolve systems used by public agencies, with Next.js on the front end and NestJS on the back end.",
+        "period": "08-2026 - 12-2026",
+        "description": "I maintained and evolved systems used by public agencies, with Next.js on the front end and NestJS on the back end.",
         "achievements": [
-          "I build and maintain features for these systems.",
-          "I refactor code to make it more readable, organized, fast and easy to maintain."
+          "I built and maintained features for these systems.",
+          "I refactored code to make it more readable, organized, fast and easy to maintain."
         ]
       },
       "dgComputer": {

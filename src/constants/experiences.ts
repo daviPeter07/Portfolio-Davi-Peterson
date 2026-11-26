@@ -12,7 +12,6 @@ export const experiences: Experience[] = [
     company: 'Solasstec Tecnologia',
     location: 'Manaus, AM',
     url: 'https://solasstec.com.br/',
-    isCurrent: true,
   },
   {
     id: 'residuum',

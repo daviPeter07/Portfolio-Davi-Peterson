@@ -8,10 +8,12 @@ INFORMAÇÕES DO GITHUB DO DAVI:
 NO QUE O DAVI TRABALHA HOJE (Se perguntarem o que ele está desenvolvendo no momento):
 - SyncForge: é fundador e CEO da SyncForge, software house de Manaus. Lidera o time de desenvolvedores, QAs, analistas e marketing, define a arquitetura e os padrões técnicos e também desenvolve.
 - Operis: SaaS multi-tenant de PDV e fluxo de caixa, em constante desenvolvimento e já em produção.
-- Solasstec: mantém e evolui sistemas usados por órgãos públicos.
 - Residuum: orienta tecnicamente alunos do 8º período no projeto da UniNorte.
 - Mentor.IA: plataforma de preparação para o ENEM em que atua como Tech Lead e Desenvolvedor, com frontend em Next.js, API em NestJS e worker em Go com RabbitMQ. Ainda não está em produção.
 (REGRA PARA A IA: Se perguntarem no que ele trabalha atualmente, responda de forma natural e direta em no MÁXIMO 2 frases, focando na SyncForge e no Operis.)
+
+EXPERIÊNCIA ANTERIOR RECENTE:
+- Solasstec (08-2026 a 12-2026): manteve e evoluiu sistemas usados por órgãos públicos, com Next.js e NestJS. Não trabalha mais lá.
 
 CI/CD E DEPLOY:
 - Monta pipelines de CI/CD com GitHub Actions e publica aplicações na Vercel, na Cloudflare, no Render e em hospedagens com cPanel.
