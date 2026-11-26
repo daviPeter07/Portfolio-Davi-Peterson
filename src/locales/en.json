@@ -222,12 +222,12 @@
       },
       "residuum": {
         "title": "Volunteer Mentor and Developer",
-        "period": "05-2026 - Present",
-        "description": "Invited by UniNorte, I provide technical guidance for the Residuum project, built by eighth-semester Computer Science and Computer Engineering students during their mandatory internship. I assign and explain tasks, track deliveries and review Pull Requests.",
+        "period": "05-2026 - 11-2026",
+        "description": "Invited by UniNorte, I provided technical guidance for the Residuum project, built by eighth-semester Computer Science and Computer Engineering students during their mandatory internship. I assigned and explained tasks, tracked deliveries and reviewed Pull Requests.",
         "achievements": [
           "I led a complete refactor of the application in 2 weeks, with a visual redesign and a new landing page, to meet a tight deadline.",
           "I optimized the queries behind the map search for collection points and each user's products, reducing response time.",
-          "I work on the FastAPI back end, refactoring the data model and complex business rules, and on the React front end, with fixes and UX/UI improvements."
+          "I worked on the FastAPI back end, refactoring the data model and complex business rules, and on the React front end, with fixes and UX/UI improvements."
         ]
       }
     }

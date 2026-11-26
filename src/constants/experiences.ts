@@ -18,7 +18,6 @@ export const experiences: Experience[] = [
     company: 'Residuum (UniNorte)',
     location: 'Manaus, AM',
     url: 'https://residuum.com.br/',
-    isCurrent: true,
   },
   {
     id: 'syncForge',

@@ -222,12 +222,12 @@
       },
       "residuum": {
         "title": "Orientador y Desarrollador Voluntario",
-        "period": "05-2026 - Actualidad",
-        "description": "Por invitación de UniNorte, oriento técnicamente el proyecto Residuum, desarrollado por estudiantes del 8º semestre de Ciencias de la Computación e Ingeniería de la Computación en sus prácticas obligatorias. Distribuyo y explico las tareas, acompaño las entregas y reviso los Pull Requests.",
+        "period": "05-2026 - 11-2026",
+        "description": "Por invitación de UniNorte, orienté técnicamente el proyecto Residuum, desarrollado por estudiantes del 8º semestre de Ciencias de la Computación e Ingeniería de la Computación en sus prácticas obligatorias. Distribuí y expliqué las tareas, acompañé las entregas y revisé los Pull Requests.",
         "achievements": [
           "Conduje la refactorización completa de la aplicación en 2 semanas, con un rediseño visual y una nueva landing page, para cumplir un plazo corto.",
           "Optimicé las consultas de la búsqueda de puntos de recolección en el mapa y de los productos de cada usuario, reduciendo el tiempo de respuesta.",
-          "Trabajo en el back-end con FastAPI, refactorizando el modelado y reglas de negocio complejas, y en el front-end con React, con correcciones y mejoras de UX/UI."
+          "Trabajé en el back-end con FastAPI, refactorizando el modelado y reglas de negocio complejas, y en el front-end con React, con correcciones y mejoras de UX/UI."
         ]
       }
     }

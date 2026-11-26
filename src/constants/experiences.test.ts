@@ -15,10 +15,7 @@ describe('experiences', () => {
   });
 
   it('marks only the ongoing roles as current', () => {
-    expect(experiences.filter(({ isCurrent }) => isCurrent).map(({ id }) => id)).toEqual([
-      'residuum',
-      'syncForge',
-    ]);
+    expect(experiences.filter(({ isCurrent }) => isCurrent).map(({ id }) => id)).toEqual(['syncForge']);
   });
 
   it.each(Object.entries({ pt, en, es }))(
