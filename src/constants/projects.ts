@@ -95,6 +95,14 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'React Native', 'Expo', 'Zustand'],
     code: 'https://github.com/daviPeter07/leaf',
   },
+  {
+    id: 'quelyBlog',
+    kind: 'personal',
+    image: '/Quely-blog.jpg',
+    technologies: ['TypeScript', 'Next.js', 'PostgreSQL', 'Prisma', 'Tailwind'],
+    demo: 'https://quely-blog.vercel.app/',
+    code: 'https://github.com/daviPeter07/alice-blog',
+  },
 /*   {
     id: 'mentorIA',
     kind: 'product',

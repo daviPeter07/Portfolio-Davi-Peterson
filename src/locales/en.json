@@ -287,6 +287,10 @@
         "title": "Espaço da Vivi",
         "description": "Website and showcase store for Espaço da Vivi, a cosmetics reseller in Manaus, built with Angular. The store has search and filters by category, brand, price and sale, and the cart sends the order through WhatsApp. A GitHub Actions workflow syncs the catalog with the store twice a day, and Vercel publishes the site on its own when something changes."
       },
+      "quelyBlog": {
+        "title": "Quely Blog",
+        "description": "Blog with writing on philosophy, history and social criticism. Posts support Markdown and show reading time, likes and threaded comments, and an admin area creates and publishes the posts. Readers choose the color palette, the theme and the font and column size, without needing an account."
+      },
       "forgePath": {
         "title": "ForgePath CLI",
         "description": "Terminal tool in Go that scans your folders, identifies each project's framework and quickly opens the one you choose."

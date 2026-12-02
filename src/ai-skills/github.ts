@@ -1,7 +1,7 @@
 export const githubInfo = `
 INFORMAÇÕES DO GITHUB DO DAVI:
 - Perfil: https://github.com/daviPeter07
-- Repositórios públicos de destaque: ForgePath (CLI em Go), Leaf (app mobile com Expo e React Native), Mentor.IA (dividido em Frontend, Backend e Worker), o gateway de cobrança da SyncForge (gateway-golang, em Go) e a tela de checkout dele (checkout-angular, em Angular, com Pix, Pix Automático e boleto), os sites com loja vitrine da DG Computer (dg-computer-lp) e do Espaço da Vivi (vivianeconde-lp), ambos em Angular, a landing page da SyncForge e este portfólio.
+- Repositórios públicos de destaque: ForgePath (CLI em Go), Leaf (app mobile com Expo e React Native), Quely Blog (blog em Next.js com Prisma e PostgreSQL), Mentor.IA (dividido em Frontend, Backend e Worker), o gateway de cobrança da SyncForge (gateway-golang, em Go) e a tela de checkout dele (checkout-angular, em Angular, com Pix, Pix Automático e boleto), os sites com loja vitrine da DG Computer (dg-computer-lp) e do Espaço da Vivi (vivianeconde-lp), ambos em Angular, a landing page da SyncForge e este portfólio.
 - O Operis (SaaS multi-tenant de PDV e fluxo de caixa) tem código fechado: não existe repositório público dele.
 - O Davi versiona tudo no GitHub usando Conventional Commits.
 

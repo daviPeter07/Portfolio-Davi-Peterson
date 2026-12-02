@@ -25,7 +25,7 @@ describe('projects', () => {
     expect(idsOf('product')).toEqual(['operis', 'masterMind', 'contaCloud', 'residuum']);
     expect(idsOf('system')).toEqual(['billingGateway', 'paymentCheckout']);
     expect(idsOf('site')).toEqual(['dgComputerSite', 'espacoDaVivi', 'syncForge', 'maucco']);
-    expect(idsOf('personal')).toEqual(['leaf']);
+    expect(idsOf('personal')).toEqual(['leaf', 'quelyBlog']);
   });
 
   it('links Operis to its live page only, since its code is closed', () => {
