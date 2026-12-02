@@ -5,14 +5,30 @@ import { projects } from '@/src/constants/projects';
 
 describe('projects', () => {
   it('lists the featured projects first, in order', () => {
-    expect(projects.map(({ id }) => id).slice(0, 6)).toEqual([
+    expect(projects.map(({ id }) => id).slice(0, 8)).toEqual([
       'operis',
-      'syncForge',
+      'billingGateway',
+      'paymentCheckout',
       'masterMind',
+      'syncForge',
       'contaCloud',
       'residuum',
       'maucco',
     ]);
+  });
+
+  it('links the billing gateway to its repository in the SyncForge organization', () => {
+    const gateway = projects.find(({ id }) => id === 'billingGateway');
+
+    expect(gateway?.code).toBe('https://github.com/Syncforge-Company/gateway-golang');
+    expect(gateway?.technologies).toContain('Go');
+  });
+
+  it('links the payment checkout to its Angular repository', () => {
+    const checkout = projects.find(({ id }) => id === 'paymentCheckout');
+
+    expect(checkout?.code).toBe('https://github.com/Syncforge-Company/checkout-angular');
+    expect(checkout?.technologies).toContain('Angular');
   });
 
   it('links Operis to its live page only, since its code is closed', () => {
@@ -28,18 +44,6 @@ describe('projects', () => {
 
     expect(ids.indexOf('leaf')).toBe(ids.indexOf('maucco') + 1);
     expect(leaf?.code).toBe('https://github.com/daviPeter07/leaf');
-  });
-
-  it('links Mentor.IA to its three repositories, since it is not live yet', () => {
-    const mentorIA = projects.find(({ id }) => id === 'mentorIA');
-
-    expect(mentorIA?.demo).toBeUndefined();
-    expect(mentorIA?.inDevelopment).toBe(true);
-    expect(mentorIA?.repositories?.map(({ label }) => label)).toEqual([
-      'Frontend',
-      'Backend',
-      'Worker',
-    ]);
   });
 
   it('points every image at a file in public', () => {

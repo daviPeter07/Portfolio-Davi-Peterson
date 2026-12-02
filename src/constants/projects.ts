@@ -18,16 +18,28 @@ export const projects: Project[] = [
     demo: 'https://www.dgcomputer.com.br/operis/',
   },
   {
-    id: 'syncForge',
-    image: '/Syncforge-landingpage.jpg',
-    technologies: ['TypeScript', 'Next.js', 'Tailwind'],
-    demo: 'https://syncforge-business.vercel.app/',
+    id: 'billingGateway',
+    icon: 'CreditCard',
+    technologies: ['Go', 'PostgreSQL', 'RabbitMQ', 'Docker'],
+    code: 'https://github.com/Syncforge-Company/gateway-golang',
+  },
+  {
+    id: 'paymentCheckout',
+    icon: 'QrCode',
+    technologies: ['TypeScript', 'Angular', 'Tailwind'],
+    code: 'https://github.com/Syncforge-Company/checkout-angular',
   },
   {
     id: 'masterMind',
     image: '/Mastermind-saas.png',
     technologies: ['Java', 'Vue.js', 'Spring Boot'],
     demo: 'https://mastermind-frontend-hyo7.onrender.com/',
+  },
+  {
+    id: 'syncForge',
+    image: '/Syncforge-landingpage.jpg',
+    technologies: ['TypeScript', 'Next.js', 'Tailwind'],
+    demo: 'https://syncforge-business.vercel.app/',
   },
   {
     id: 'contaCloud',
@@ -53,7 +65,7 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'React Native', 'Expo', 'Zustand'],
     code: 'https://github.com/daviPeter07/leaf',
   },
-  {
+/*   {
     id: 'mentorIA',
     icon: 'Brain',
     technologies: ['TypeScript', 'Next.js', 'NestJS', 'Go', 'PostgreSQL', 'RabbitMQ', 'Redis'],
@@ -63,14 +75,14 @@ export const projects: Project[] = [
       { label: 'Worker', url: 'https://github.com/daviPeter07/Mentor.IA-Worker' },
     ],
     inDevelopment: true,
-  },
-  {
+  }, */
+/*   {
     id: 'forgePath',
     icon: 'Terminal',
     technologies: ['Go', 'Bubble Tea', 'Bubbles', 'Lip Gloss', 'Cobra', 'Huh', 'Nerd Fonts'],
     code: 'https://github.com/daviPeter07/ForgePath',
-  },
-  {
+  }, */
+  /* {
     id: 'nexusSkills',
     image: '/nexus-skill-web-image.png',
     technologies: ['TypeScript', 'Next.js', 'Tailwind', 'Firebase'],
@@ -89,7 +101,7 @@ export const projects: Project[] = [
       'i18n',
     ],
     demo: 'https://uape.us/',
-  },
+  }, */
 ];
 
 export function getProjectLink(project: Project): string | undefined {

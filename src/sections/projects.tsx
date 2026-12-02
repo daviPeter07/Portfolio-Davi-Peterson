@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Brain, ExternalLink, Github, Hammer, Lock, Terminal } from 'lucide-react';
+import { Brain, CreditCard, ExternalLink, Github, Hammer, Lock, QrCode, Terminal } from 'lucide-react';
 import { useI18n } from '@/src/components/i18n-provider';
 import { Button } from '@/src/components/ui/button';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/src/components/ui/card';
@@ -17,7 +17,7 @@ type ProjectsSectionProps = {
 
 const GITHUB_PROFILE = 'https://github.com/daviPeter07';
 
-const PROJECT_ICONS = { Terminal, Brain };
+const PROJECT_ICONS = { Terminal, Brain, CreditCard, QrCode };
 
 // A área fica oculta por enquanto; a IA e as respostas prontas continuam usando os repositórios
 const SHOW_GITHUB_REPOS = false;

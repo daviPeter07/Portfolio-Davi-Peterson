@@ -199,7 +199,7 @@ describe('getGithubRepos', () => {
 describe('excludeFeaturedRepos', () => {
   it('removes repositories that match a curated project by name or link', () => {
     const names = excludeFeaturedRepos([
-      repo({ name: 'ForgePath' }),
+      repo({ name: 'leaf' }),
       repo({ name: 'Operis-Saas' }),
       repo({ name: 'Landing', homepage: 'https://syncforge-business.vercel.app' }),
       repo({ name: 'notes-app' }),

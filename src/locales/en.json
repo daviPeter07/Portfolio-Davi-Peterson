@@ -265,6 +265,14 @@
         "title": "Operis",
         "description": "Multi-tenant SaaS for point of sale and cash flow, under continuous development. It records sales, updates stock instantly and tracks installments and accounts payable and receivable, in the browser on a computer or phone."
       },
+      "billingGateway": {
+        "title": "Billing Gateway",
+        "description": "Go service that handles subscription billing for all SyncForge products. It issues invoices by Pix and boleto directly through Banco Inter, checks every payment against the bank's API and notifies the applications through signed events. It uses RabbitMQ with an outbox, idempotency, retries and a dead letter queue so no charge is lost or repeated."
+      },
+      "paymentCheckout": {
+        "title": "Payment Checkout",
+        "description": "Checkout page for the SyncForge billing gateway, built with Angular. It shows the plan and price, lets the customer pay by Pix, automatic Pix or boleto, tracks the payment until it is confirmed and sends the customer back to the application."
+      },
       "forgePath": {
         "title": "ForgePath CLI",
         "description": "Terminal tool in Go that scans your folders, identifies each project's framework and quickly opens the one you choose."

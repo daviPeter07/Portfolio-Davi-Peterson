@@ -265,6 +265,14 @@
         "title": "Operis",
         "description": "SaaS multi-tenant de punto de venta y flujo de caja, en desarrollo constante. Registra ventas, actualiza el inventario al instante y controla cuotas y cuentas por pagar y por cobrar, en el navegador del computador o del celular."
       },
+      "billingGateway": {
+        "title": "Gateway de Cobros",
+        "description": "Servicio en Go que centraliza el cobro de las suscripciones de los productos de SyncForge. Emite las facturas por Pix y boleto directamente con Banco Inter, verifica cada pago en la API del banco y avisa a las aplicaciones mediante eventos firmados. Usa RabbitMQ con outbox, idempotencia, reintentos y cola de mensajes muertos para que ningún cobro se pierda o se repita."
+      },
+      "paymentCheckout": {
+        "title": "Checkout de Pago",
+        "description": "Pantalla de checkout del gateway de cobros de SyncForge, hecha en Angular. Muestra el plan y el precio, permite pagar por Pix, Pix Automático o boleto, sigue el pago hasta la confirmación y devuelve al cliente a la aplicación."
+      },
       "forgePath": {
         "title": "ForgePath CLI",
         "description": "Herramienta de terminal en Go que recorre las carpetas del equipo, identifica el framework de cada proyecto y abre el elegido rápidamente."
