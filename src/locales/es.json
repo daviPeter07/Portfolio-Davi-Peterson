@@ -234,6 +234,12 @@
   },
   "projects": {
     "filterLabel": "Filtrar proyectos por tecnología",
+    "sections": {
+      "product": "Productos",
+      "system": "Sistemas",
+      "site": "Sitios y landing pages",
+      "personal": "Proyectos personales"
+    },
     "github": {
       "title": "Actualizados recientemente en GitHub",
       "viewAll": "Ver todos en GitHub"
@@ -272,6 +278,14 @@
       "paymentCheckout": {
         "title": "Checkout de Pago",
         "description": "Pantalla de checkout del gateway de cobros de SyncForge, hecha en Angular. Muestra el plan y el precio, permite pagar por Pix, Pix Automático o boleto, sigue el pago hasta la confirmación y devuelve al cliente a la aplicación."
+      },
+      "dgComputerSite": {
+        "title": "DG Computer",
+        "description": "Sitio y tienda vitrina de DG Computer, servicio técnico de Manaus, hecho en Angular. Tiene páginas de servicios, historia y preguntas frecuentes, y una tienda con búsqueda, filtros y página de cada artículo, cuyo catálogo viene directo del sistema de ventas de la empresa. La bolsa envía el pedido por WhatsApp, y el sitio se genera de nuevo cada día con los artículos nuevos."
+      },
+      "espacoDaVivi": {
+        "title": "Espaço da Vivi",
+        "description": "Sitio y tienda vitrina de Espaço da Vivi, revendedora de cosméticos de Manaus, hecho en Angular. La tienda tiene búsqueda, filtros por categoría, marca, precio y promoción, y el carrito envía el pedido por WhatsApp. Un workflow de GitHub Actions sincroniza el catálogo con la tienda dos veces al día, y Vercel publica el sitio solo cuando algo cambia."
       },
       "forgePath": {
         "title": "ForgePath CLI",

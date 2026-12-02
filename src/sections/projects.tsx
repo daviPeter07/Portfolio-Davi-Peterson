@@ -2,11 +2,20 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Brain, CreditCard, ExternalLink, Github, Hammer, Lock, QrCode, Terminal } from 'lucide-react';
+import {
+  Brain,
+  CreditCard,
+  ExternalLink,
+  Github,
+  Hammer,
+  Lock,
+  QrCode,
+  Terminal,
+} from 'lucide-react';
 import { useI18n } from '@/src/components/i18n-provider';
 import { Button } from '@/src/components/ui/button';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/src/components/ui/card';
-import { projects } from '@/src/constants/projects';
+import { projectKinds, projects, type Project } from '@/src/constants/projects';
 import { sectionIds } from '@/src/constants/section-ids';
 import type { GithubRepo } from '@/src/lib/github-repos';
 import { localeToHtmlLang } from '@/src/lib/i18n-config';
@@ -72,94 +81,23 @@ export function ProjectsSection({ repos }: ProjectsSectionProps) {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {filteredProjects.map((project) => {
-              const content =
-                dictionary.projects.items[project.id as keyof typeof dictionary.projects.items];
+          <div className="max-w-6xl mx-auto space-y-14">
+            {projectKinds.map((kind) => {
+              const sectionProjects = filteredProjects.filter((project) => project.kind === kind);
 
-              const Icon = PROJECT_ICONS[project.icon as keyof typeof PROJECT_ICONS];
-              const codeLinks = project.code
-                ? [{ label: dictionary.common.github, url: project.code }]
-                : (project.repositories ?? []);
+              if (sectionProjects.length === 0) return null;
 
               return (
-                <Card key={project.id} className="overflow-hidden">
-                  <div className="relative overflow-hidden p-4">
-                    {Icon ? (
-                      <div className="w-full h-48 bg-muted flex items-center justify-center rounded-t-lg">
-                        <Icon className="w-20 h-20 text-primary-text" />
-                      </div>
-                    ) : project.image ? (
-                      <div className="relative h-48 w-full">
-                        <Image
-                          src={project.image}
-                          alt={content.title}
-                          fill
-                          sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    ) : null}
+                <div key={kind}>
+                  <h3 className="mb-6 text-xl md:text-2xl font-semibold">
+                    {dictionary.projects.sections[kind]}
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {sectionProjects.map((project) => (
+                      <ProjectCard key={project.id} project={project} />
+                    ))}
                   </div>
-
-                  <CardHeader>
-                    <CardTitle>{content.title}</CardTitle>
-                    <CardDescription>{content.description}</CardDescription>
-                  </CardHeader>
-
-                  <CardFooter className="mt-auto flex-col items-stretch gap-4">
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-1 bg-primary/10 text-primary-text text-xs rounded-full"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {project.isPrivate ? (
-                        <span className="inline-flex items-center text-sm font-medium text-muted-foreground">
-                          <Lock className="h-4 w-4 mr-2" />
-                          {dictionary.common.privateSoftware}
-                        </span>
-                      ) : null}
-                      {project.inDevelopment ? (
-                        <span className="inline-flex w-full items-center text-sm font-medium text-muted-foreground">
-                          <Hammer className="h-4 w-4 mr-2" />
-                          {dictionary.common.inDevelopment}
-                        </span>
-                      ) : null}
-                      {project.demo ? (
-                        <Button
-                          size="sm"
-                          asChild
-                          className="min-h-11 flex-1 transition-colors hover:bg-primary/80"
-                        >
-                          <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="h-4 w-4 mr-2" />
-                            {dictionary.common.navigate}
-                          </a>
-                        </Button>
-                      ) : null}
-                      {codeLinks.map(({ label, url }) => (
-                        <Button
-                          key={url}
-                          size="sm"
-                          variant="outline"
-                          asChild
-                          className="min-h-11 flex-1 border-primary bg-transparent text-primary-text transition-colors hover:bg-primary hover:text-primary-foreground dark:border-primary dark:bg-transparent dark:hover:bg-primary"
-                        >
-                          <a href={url} target="_blank" rel="noopener noreferrer">
-                            <Github className="h-4 w-4 mr-2" />
-                            {label}
-                          </a>
-                        </Button>
-                      ))}
-                    </div>
-                  </CardFooter>
-                </Card>
+                </div>
               );
             })}
           </div>
@@ -206,5 +144,95 @@ export function ProjectsSection({ repos }: ProjectsSectionProps) {
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const { dictionary } = useI18n();
+  const content = dictionary.projects.items[project.id as keyof typeof dictionary.projects.items];
+
+  const Icon = PROJECT_ICONS[project.icon as keyof typeof PROJECT_ICONS];
+  const codeLinks = project.code
+    ? [{ label: dictionary.common.github, url: project.code }]
+    : (project.repositories ?? []);
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="relative overflow-hidden p-4">
+        {Icon ? (
+          <div className="w-full h-48 bg-muted flex items-center justify-center rounded-t-lg">
+            <Icon className="w-20 h-20 text-primary-text" />
+          </div>
+        ) : project.image ? (
+          <div className="relative h-48 w-full">
+            <Image
+              src={project.image}
+              alt={content.title}
+              fill
+              sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
+      </div>
+
+      <CardHeader>
+        <CardTitle>{content.title}</CardTitle>
+        <CardDescription>{content.description}</CardDescription>
+      </CardHeader>
+
+      <CardFooter className="mt-auto flex-col items-stretch gap-4">
+        <div className="flex flex-wrap gap-2">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="px-2 py-1 bg-primary/10 text-primary-text text-xs rounded-full"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {project.isPrivate ? (
+            <span className="inline-flex items-center text-sm font-medium text-muted-foreground">
+              <Lock className="h-4 w-4 mr-2" />
+              {dictionary.common.privateSoftware}
+            </span>
+          ) : null}
+          {project.inDevelopment ? (
+            <span className="inline-flex w-full items-center text-sm font-medium text-muted-foreground">
+              <Hammer className="h-4 w-4 mr-2" />
+              {dictionary.common.inDevelopment}
+            </span>
+          ) : null}
+          {project.demo ? (
+            <Button
+              size="sm"
+              asChild
+              className="min-h-11 flex-1 transition-colors hover:bg-primary/80"
+            >
+              <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="h-4 w-4 mr-2" />
+                {dictionary.common.navigate}
+              </a>
+            </Button>
+          ) : null}
+          {codeLinks.map(({ label, url }) => (
+            <Button
+              key={url}
+              size="sm"
+              variant="outline"
+              asChild
+              className="min-h-11 flex-1 border-primary bg-transparent text-primary-text transition-colors hover:bg-primary hover:text-primary-foreground dark:border-primary dark:bg-transparent dark:hover:bg-primary"
+            >
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                <Github className="h-4 w-4 mr-2" />
+                {label}
+              </a>
+            </Button>
+          ))}
+        </div>
+      </CardFooter>
+    </Card>
   );
 }

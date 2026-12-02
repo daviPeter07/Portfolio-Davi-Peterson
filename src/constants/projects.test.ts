@@ -4,19 +4,6 @@ import { describe, expect, it } from 'vitest';
 import { projects } from '@/src/constants/projects';
 
 describe('projects', () => {
-  it('lists the featured projects first, in order', () => {
-    expect(projects.map(({ id }) => id).slice(0, 8)).toEqual([
-      'operis',
-      'billingGateway',
-      'paymentCheckout',
-      'masterMind',
-      'syncForge',
-      'contaCloud',
-      'residuum',
-      'maucco',
-    ]);
-  });
-
   it('links the billing gateway to its repository in the SyncForge organization', () => {
     const gateway = projects.find(({ id }) => id === 'billingGateway');
 
@@ -29,6 +16,16 @@ describe('projects', () => {
 
     expect(checkout?.code).toBe('https://github.com/Syncforge-Company/checkout-angular');
     expect(checkout?.technologies).toContain('Angular');
+  });
+
+  it('splits the projects into products, systems, sites and personal projects', () => {
+    const idsOf = (kind: string) =>
+      projects.filter((project) => project.kind === kind).map(({ id }) => id);
+
+    expect(idsOf('product')).toEqual(['operis', 'masterMind', 'contaCloud', 'residuum']);
+    expect(idsOf('system')).toEqual(['billingGateway', 'paymentCheckout']);
+    expect(idsOf('site')).toEqual(['dgComputerSite', 'espacoDaVivi', 'syncForge', 'maucco']);
+    expect(idsOf('personal')).toEqual(['leaf']);
   });
 
   it('links Operis to its live page only, since its code is closed', () => {
