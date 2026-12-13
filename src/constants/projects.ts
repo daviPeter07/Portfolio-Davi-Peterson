@@ -65,7 +65,7 @@ export const projects: Project[] = [
     kind: 'site',
     image: '/Syncforge-landingpage.jpg',
     technologies: ['TypeScript', 'Next.js', 'Tailwind'],
-    demo: 'https://syncforge-business.vercel.app/',
+    demo: 'https://syncforge.app.br/',
   },
   {
     id: 'contaCloud',
