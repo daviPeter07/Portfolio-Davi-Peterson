@@ -1,25 +1,83 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
-import { Button } from '@/src/components/ui/button';
 import { ThemeToggle } from '@/src/components/theme-toggle';
 import { useI18n } from '@/src/components/i18n-provider';
 import { sectionIds, type SectionId } from '@/src/constants/section-ids';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/src/components/ui/select';
+import { getLenis, scrollToTarget } from '@/src/lib/scroll';
+
+const navSections: SectionId[] = [
+  sectionIds.home,
+  sectionIds.about,
+  sectionIds.technologies,
+  sectionIds.experience,
+  sectionIds.projects,
+  sectionIds.contact,
+];
+
+// A partir desta rolagem o cabeçalho some ao descer e volta ao subir
+const HIDE_AFTER = 480;
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const [activeSection, setActiveSection] = useState<SectionId>(sectionIds.home);
+  const lastScroll = useRef(0);
   const router = useRouter();
   const { dictionary, locale } = useI18n();
 
-  const scrollToSection = (sectionId: SectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
+  useEffect(() => {
+    const onScroll = () => {
+      const scroll = window.scrollY;
+      setIsScrolled(scroll > 16);
+      setIsHidden(scroll > HIDE_AFTER && scroll > lastScroll.current);
+      lastScroll.current = scroll;
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Com o menu aberto a página por trás fica parada
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    getLenis()?.stop();
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      getLenis()?.start();
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
+  // A seção que cruza o meio da tela é a que fica marcada no menu
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id as SectionId);
+        }
+      },
+      { rootMargin: '-45% 0px -55% 0px' }
+    );
+
+    for (const id of navSections) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
     }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToSection = (sectionId: SectionId) => {
+    setIsMenuOpen(false);
+    // Espera o menu soltar a página antes de rolar
+    requestAnimationFrame(() => scrollToTarget(sectionId));
   };
 
   const handleLocaleChange = (nextLocale: string) => {
@@ -69,154 +127,116 @@ export function Header() {
   );
 
   return (
-    <header className="fixed top-0 w-full z-50 border-b border-border/70 bg-background/80 backdrop-blur-md">
-      <nav className="container mx-auto px-4 py-3 sm:py-4">
-        <div className="flex items-center justify-between">
+    <>
+      <header
+        className={`fixed top-0 z-50 w-full border-b transition-[translate,background-color,border-color] duration-500 ease-out-expo ${
+          isHidden && !isMenuOpen ? '-translate-y-full' : 'translate-y-0'
+        } ${
+          isScrolled && !isMenuOpen
+            ? 'border-(--line) bg-background/75 backdrop-blur-md'
+            : 'border-transparent bg-transparent'
+        }`}
+      >
+        <nav className="shell flex items-center justify-between gap-4 py-3">
           <button
             type="button"
             onClick={() => scrollToSection(sectionIds.home)}
-            className="min-h-11 shrink-0 whitespace-nowrap text-lg font-bold text-primary-text transition-colors hover:text-primary-text/80 sm:text-xl"
+            className="min-h-11 shrink-0 cursor-pointer font-display text-lg font-extrabold tracking-tight whitespace-nowrap uppercase sm:text-xl"
             aria-label={dictionary.nav.backToTopTitle}
             title={dictionary.nav.backToTopTitle}
           >
             {dictionary.common.siteName}
+            <span className="text-primary-text">.</span>
           </button>
 
-          {/* Desktop Navigation - centered (show only on lg and above) */}
-          <div className="hidden lg:flex flex-1 items-center justify-center space-x-6">
-            <button
-              onClick={() => scrollToSection(sectionIds.home)}
-              className="hover:text-primary-text transition-colors"
-            >
-              {dictionary.nav.home}
-            </button>
-            <button
-              onClick={() => scrollToSection(sectionIds.about)}
-              className="hover:text-primary-text transition-colors"
-            >
-              {dictionary.nav.about}
-            </button>
-            <button
-              onClick={() => scrollToSection(sectionIds.technologies)}
-              className="hover:text-primary-text transition-colors"
-            >
-              {dictionary.nav.technologies}
-            </button>
-            <button
-              onClick={() => scrollToSection(sectionIds.experience)}
-              className="hover:text-primary-text transition-colors"
-            >
-              {dictionary.nav.experience}
-            </button>
-            <button
-              onClick={() => scrollToSection(sectionIds.projects)}
-              className="hover:text-primary-text transition-colors"
-            >
-              {dictionary.nav.projects}
-            </button>
-            <button
-              onClick={() => scrollToSection(sectionIds.contact)}
-              className="hover:text-primary-text transition-colors"
-            >
-              {dictionary.nav.contact}
-            </button>
+          {/* Desktop Navigation (show only on lg and above) */}
+          <div className="hidden flex-1 items-center justify-center gap-[clamp(1rem,2.2vw,2.25rem)] lg:flex">
+            {navSections.map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => scrollToSection(id)}
+                aria-current={activeSection === id ? 'true' : undefined}
+                className={`link-line label min-h-11 cursor-pointer transition-colors duration-300 hover:text-foreground ${
+                  activeSection === id ? 'text-primary-text' : 'text-muted-foreground'
+                }`}
+              >
+                {dictionary.nav[id]}
+              </button>
+            ))}
           </div>
 
-          {/* Desktop Right Controls (show only on lg and above) */}
-          <div className="hidden lg:flex items-center space-x-3">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
             <Select value={locale} onValueChange={handleLocaleChange}>
               <SelectTrigger
                 size="sm"
                 aria-label={dictionary.common.languageLabel}
-                className="w-[152px] shrink-0"
+                className="w-auto shrink-0 rounded-full px-2.5 data-[size=sm]:h-11 lg:data-[size=sm]:h-9"
               >
                 <span className="flex items-center gap-2">
                   <span aria-hidden="true" className={localeBadgeClassName}>
                     {currentLocale.short}
                   </span>
-                  <span>{currentLocale.label}</span>
+                  <span className="hidden truncate lg:inline">{currentLocale.label}</span>
                 </span>
               </SelectTrigger>
               <SelectContent>{languageOptions}</SelectContent>
             </Select>
-          </div>
 
-          {/* Mobile/Tablet Navigation (show below lg) */}
-          <div className="lg:hidden flex items-center space-x-2">
-            <ThemeToggle />
-            <Select value={locale} onValueChange={handleLocaleChange}>
-              <SelectTrigger
-                size="sm"
-                aria-label={dictionary.common.languageLabel}
-                className="w-auto shrink-0 px-2.5 data-[size=sm]:h-11"
-              >
-                <span className="flex items-center gap-2">
-                  <span aria-hidden="true" className={localeBadgeClassName}>
-                    {currentLocale.short}
-                  </span>
-                  <span className="hidden truncate sm:inline">{currentLocale.label}</span>
-                </span>
-              </SelectTrigger>
-              <SelectContent>{languageOptions}</SelectContent>
-            </Select>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-11"
+            {/* Mobile/Tablet (show below lg): as duas linhas viram um X */}
+            <button
+              type="button"
               aria-label={dictionary.common.menu}
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="relative size-11 cursor-pointer rounded-full border border-(--line) lg:hidden"
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
+              <span
+                className={`absolute top-1/2 right-3 left-3 h-px bg-current transition-transform duration-500 ease-out-expo ${
+                  isMenuOpen ? 'rotate-45' : '-translate-y-1'
+                }`}
+              />
+              <span
+                className={`absolute top-1/2 right-3 left-3 h-px bg-current transition-transform duration-500 ease-out-expo ${
+                  isMenuOpen ? '-rotate-45' : 'translate-y-1'
+                }`}
+              />
+            </button>
           </div>
-        </div>
+        </nav>
+      </header>
 
-        {/* Mobile/Tablet Menu (show below lg) */}
-        {isMenuOpen && (
-          <div className="lg:hidden mt-4 pb-4 border-t border-border">
-            <div className="flex flex-col space-y-4 pt-4">
+      {/* Menu em tela cheia (below lg): desce como uma cortina e os itens sobem em cascata.
+          Fica fora do header porque o blur e o translate dele prenderiam um filho "fixed". */}
+      <div
+        inert={!isMenuOpen}
+        data-lenis-prevent
+        className={`fixed inset-0 z-40 flex flex-col justify-end overflow-y-auto bg-background px-(--pad) pt-24 pb-10 transition-[clip-path] duration-700 ease-out-expo lg:hidden ${
+          isMenuOpen ? '[clip-path:inset(0)]' : '[clip-path:inset(0_0_100%_0)]'
+        }`}
+      >
+        <ul className="border-t border-(--line)">
+          {navSections.map((id, index) => (
+            <li key={id} className="overflow-hidden border-b border-(--line)">
               <button
-                onClick={() => scrollToSection(sectionIds.home)}
-                className="text-left hover:text-primary-text transition-colors"
+                type="button"
+                onClick={() => scrollToSection(id)}
+                aria-current={activeSection === id ? 'true' : undefined}
+                style={{ transitionDelay: isMenuOpen ? `${150 + index * 60}ms` : '0ms' }}
+                className={`display flex w-full cursor-pointer items-baseline gap-4 py-3 text-left text-[clamp(2rem,10vw,4.5rem)] transition-transform duration-700 ease-out-expo ${
+                  isMenuOpen ? 'translate-y-0' : 'translate-y-full'
+                } ${activeSection === id ? 'text-primary-text' : ''}`}
               >
-                {dictionary.nav.home}
+                <span className="label text-muted-foreground">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                {dictionary.nav[id]}
               </button>
-              <button
-                onClick={() => scrollToSection(sectionIds.about)}
-                className="text-left hover:text-primary-text transition-colors"
-              >
-                {dictionary.nav.about}
-              </button>
-              <button
-                onClick={() => scrollToSection(sectionIds.technologies)}
-                className="text-left hover:text-primary-text transition-colors"
-              >
-                {dictionary.nav.technologies}
-              </button>
-              <button
-                onClick={() => scrollToSection(sectionIds.experience)}
-                className="text-left hover:text-primary-text transition-colors"
-              >
-                {dictionary.nav.experience}
-              </button>
-              <button
-                onClick={() => scrollToSection(sectionIds.projects)}
-                className="text-left hover:text-primary-text transition-colors"
-              >
-                {dictionary.nav.projects}
-              </button>
-              <button
-                onClick={() => scrollToSection(sectionIds.contact)}
-                className="text-left hover:text-primary-text transition-colors"
-              >
-                {dictionary.nav.contact}
-              </button>
-            </div>
-          </div>
-        )}
-      </nav>
-    </header>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

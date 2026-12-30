@@ -127,6 +127,7 @@
       "MiniIO": "Armazenamento de objetos compatível com S3 e de alta performance.",
       "Cloudflare R2": "Armazenamento de objetos da Cloudflare, compatível com S3 e sem taxa de saída de dados.",
       "RabbitMQ": "Mensageria para comunicação assíncrona entre serviços.",
+      "Kafka": "Plataforma de streaming de eventos para comunicação assíncrona entre serviços.",
       "Microserviços": "Arquitetura que divide o sistema em serviços independentes.",
       "AWS": "Plataforma de computação em nuvem com serviços de infraestrutura gerenciados.",
       "LangGraph": "Framework para orquestrar agentes de IA como grafos com estado, em fluxos de várias etapas.",

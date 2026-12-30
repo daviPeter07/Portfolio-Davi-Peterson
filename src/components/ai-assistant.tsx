@@ -274,7 +274,7 @@ export function AiAssistant({ repos }: AiAssistantProps) {
             </CardHeader>
 
             <CardContent className="flex-1 p-0 relative overflow-hidden flex flex-col m-0">
-              <div className="flex-1 p-4 overflow-y-auto flex flex-col gap-4">
+              <div data-lenis-prevent className="flex-1 p-4 overflow-y-auto flex flex-col gap-4">
                 {messages.map((m) => (
                   <div
                     key={m.id}
