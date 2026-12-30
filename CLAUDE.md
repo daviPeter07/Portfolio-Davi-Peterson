@@ -12,6 +12,7 @@ The project uses pnpm (`pnpm-lock.yaml`).
 - `./node_modules/.bin/tsc --noEmit --incremental false` — type-check
 
 - `pnpm test` — run the Vitest suite, which covers server-side code only (`pnpm test <path>` for one file)
+- `pnpm resume:preview` — regenerate the resume preview images from the PDF (needs `pdftoppm` from poppler-utils)
 
 `pnpm lint` runs `next lint`, but ESLint is not a dependency, so it is not a working check.
 
@@ -68,6 +69,7 @@ Constraints that are easy to break:
 
 - Scroll animations: elements with `data-reveal` start hidden in their Tailwind classes and are revealed by `useReveal` (called in `PortfolioPage`), which sets `data-revealed="true"`. Without the hook running they stay invisible.
 - The contact form sends through EmailJS from the browser (`src/sections/contact.tsx`).
+- The resume button in the hero opens `src/components/resume-dialog.tsx`, which shows the pages as images from `public/resume/` and offers the PDF download. After replacing `public/Davi Peterson.pdf`, run `pnpm resume:preview`; `src/constants/resume.test.ts` fails while the preview is older than the PDF.
 - `public/sitemap.xml` and `public/robots.txt` are static files.
 
 ## Environment variables
