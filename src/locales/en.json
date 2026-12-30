@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "title": "Davi Peterson | Junior Full Stack Developer",
-    "description": "Portfolio of Davi Peterson, a junior full stack developer in Manaus who works with Next.js and NestJS and founded SyncForge.",
+    "title": "Davi Peterson | Software Developer",
+    "description": "Portfolio of Davi Peterson, a software developer in Manaus who works with Next.js and NestJS and founded SyncForge.",
     "keywords": [
       "Davi Peterson",
-      "Junior Full Stack Developer",
-      "Junior Software Engineer",
+      "Software Developer",
+      "Software Engineer",
       "React",
       "Next.js",
       "NestJS",
@@ -13,7 +13,7 @@
       "TypeScript",
       "Portfolio"
     ],
-    "jobTitle": "Junior Full Stack Developer"
+    "jobTitle": "Software Developer"
   },
   "common": {
     "menu": "Open menu",
