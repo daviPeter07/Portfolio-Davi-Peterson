@@ -16,7 +16,8 @@ export function useReveal() {
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px 150px 0px' }
+      // Dispara um pouco depois de o elemento entrar na tela, para a animação ser vista
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
 
     const observeAll = () => {

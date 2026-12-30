@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
+import { Archivo } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { ThemeProvider } from '@/src/components/theme-provider';
 import { I18nProvider } from '@/src/components/i18n-provider';
@@ -16,6 +17,14 @@ import {
   type Locale,
 } from '@/src/lib/i18n';
 import '../globals.css';
+
+// Títulos: fonte variável em peso e largura, usada nos efeitos do nome
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-archivo',
+  display: 'swap',
+});
 
 const siteUrl = 'https://davi-peterson.vercel.app';
 
@@ -95,7 +104,11 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   };
 
   return (
-    <html lang={localeToHtmlLang[locale]} suppressHydrationWarning>
+    <html
+      lang={localeToHtmlLang[locale]}
+      className={`${GeistMono.variable} ${archivo.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <style>{`
 html {

@@ -1,118 +1,217 @@
 'use client';
 
-import { ArrowDown, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { useEffect, useRef, type CSSProperties } from 'react';
+import Image from 'next/image';
+import { ArrowDown, Download, MapPin } from 'lucide-react';
+import { LineField } from '@/src/components/effects/line-field';
+import { Split } from '@/src/components/effects/split';
 import { useI18n } from '@/src/components/i18n-provider';
-import { Button } from '@/src/components/ui/button';
 import { experiences } from '@/src/constants/experiences';
 import { sectionIds } from '@/src/constants/section-ids';
-import Image from 'next/image';
+import { FINE_POINTER_QUERY, gsap, MOTION_QUERY, useGSAP } from '@/src/lib/motion';
+import { scrollToTarget } from '@/src/lib/scroll';
+
+const order = (index: number) => ({ '--i': index }) as CSSProperties;
+
+// Alcance, em px, em que o cursor engrossa e levanta as letras do nome
+const PROXIMITY_RADIUS = 240;
 
 export function HeroSection() {
   const { dictionary } = useI18n();
   const [currentExperience] = experiences;
+  const rootRef = useRef<HTMLElement>(null);
+  const nameWords = dictionary.common.siteName.split(' ');
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  // Ao rolar, as duas partes do nome se afastam, a foto cresce e o bloco apaga
+  // enquanto a próxima seção sobe por cima
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-  const mailHref = `mailto:davipetersondev173@gmail.com?subject=${encodeURIComponent(
-    dictionary.hero.mailSubject
-  )}&body=${encodeURIComponent(dictionary.hero.mailBody)}`;
+      mm.add(MOTION_QUERY, () => {
+        const scrollTrigger = { start: 0, end: () => window.innerHeight, scrub: true };
+
+        gsap.utils.toArray<HTMLElement>('[data-hero-word]').forEach((word, index) => {
+          gsap.to(word, { xPercent: index % 2 === 0 ? -28 : 28, ease: 'none', scrollTrigger });
+        });
+        gsap.to('[data-hero-photo]', { scale: 1.18, ease: 'none', scrollTrigger });
+        gsap.to('[data-hero-inner]', { opacity: 0.1, ease: 'none', scrollTrigger });
+      });
+    },
+    { scope: rootRef }
+  );
+
+  // A foto e o nome se deslocam em sentidos opostos com o mouse, e as letras
+  // próximas do cursor ganham peso e sobem (a fonte é variável)
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (!window.matchMedia(FINE_POINTER_QUERY).matches) return;
+    if (!window.matchMedia(MOTION_QUERY).matches) return;
+
+    const depth = { duration: 0.9, ease: 'power3.out' };
+    const photoX = gsap.quickTo('[data-hero-photo-drift]', 'x', depth);
+    const photoY = gsap.quickTo('[data-hero-photo-drift]', 'y', depth);
+    const nameX = gsap.quickTo('[data-hero-name]', 'x', depth);
+    const nameY = gsap.quickTo('[data-hero-name]', 'y', depth);
+
+    const chars = [...root.querySelectorAll<HTMLElement>('[data-char]')].map((el) => ({
+      el,
+      amount: 0,
+    }));
+    const pointer = { x: 0, y: 0, isInside: false };
+    let isRunning = false;
+
+    const tick = () => {
+      let isSettled = true;
+
+      for (const char of chars) {
+        const rect = char.el.getBoundingClientRect();
+        const distance = Math.hypot(
+          pointer.x - (rect.left + rect.width / 2),
+          pointer.y - (rect.top + rect.height / 2)
+        );
+        const target = pointer.isInside ? Math.max(1 - distance / PROXIMITY_RADIUS, 0) : 0;
+
+        char.amount += (target - char.amount) * 0.14;
+        if (Math.abs(target - char.amount) > 0.004) isSettled = false;
+
+        char.el.style.fontVariationSettings = `'wdth' 100, 'wght' ${780 + char.amount * 120}`;
+        char.el.style.translate = `0 ${char.amount * -0.07}em`;
+      }
+
+      if (isSettled && !pointer.isInside) {
+        gsap.ticker.remove(tick);
+        isRunning = false;
+      }
+    };
+
+    const onMove = (event: PointerEvent) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      pointer.isInside = true;
+
+      const offsetX = event.clientX / window.innerWidth - 0.5;
+      const offsetY = event.clientY / window.innerHeight - 0.5;
+      photoX(offsetX * 28);
+      photoY(offsetY * 20);
+      nameX(offsetX * -36);
+      nameY(offsetY * -14);
+
+      if (!isRunning) {
+        isRunning = true;
+        gsap.ticker.add(tick);
+      }
+    };
+    const onLeave = () => {
+      pointer.isInside = false;
+      photoX(0);
+      photoY(0);
+      nameX(0);
+      nameY(0);
+    };
+
+    root.addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      root.removeEventListener('pointermove', onMove);
+      root.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
+
+  let charOffset = 0;
 
   return (
     <section
       id={sectionIds.home}
-      className="min-h-svh flex items-center justify-center relative overflow-hidden pt-24 pb-20 short:pb-8"
+      ref={rootRef}
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-background pt-20 pb-[clamp(1.25rem,3vh,2.25rem)] tall:sticky tall:top-0 tall:h-svh"
     >
-      <div className="container mx-auto px-4 text-center">
-        <div className="hero-enter">
-          <div className="size-40 short:size-28 mx-auto mb-6 short:mb-3 rounded-full bg-linear-to-br from-primary to-accent overflow-hidden">
-            <Image
-              src="/davi-peterson.jpg"
-              alt={dictionary.common.siteName}
-              className="w-full h-full object-cover"
-              width={160}
-              height={160}
-            />
+      <div data-hero-inner className="relative isolate flex min-h-0 flex-1 flex-col bg-background">
+        <LineField className="absolute inset-0 -z-10" />
+        {/* A foto, menor, fica acima do nome, com uma folga para os dois nunca se encostarem */}
+        <div className="relative flex min-h-0 flex-1 flex-col items-center justify-end">
+          <div
+            data-hero-photo-drift
+            className="relative z-10 h-[19rem] md:h-[min(50svh,30rem)] tall:h-auto tall:max-h-[min(54svh,32rem)] tall:min-h-0 tall:flex-1"
+          >
+            <div
+              data-hero-photo
+              className="hero-portrait relative aspect-4/5 h-full origin-bottom overflow-hidden"
+            >
+              <Image
+                src="/davi-peterson.png"
+                alt={dictionary.common.siteName}
+                fill
+                priority
+                sizes="(min-width: 768px) 30rem, 17rem"
+                className="object-cover"
+              />
+            </div>
           </div>
 
-          <p className="text-lg text-muted-foreground mb-1">{dictionary.hero.title}</p>
-          <h1 className="text-4xl md:text-6xl short:md:text-5xl font-bold text-primary-text mb-3">
-            {dictionary.common.siteName}
-          </h1>
-          <p className="text-2xl md:text-3xl short:md:text-2xl font-semibold mb-3 short:mb-2">
-            {dictionary.hero.role}
-          </p>
+          <h1
+            aria-label={dictionary.common.siteName}
+            data-hero="split"
+            data-hero-name
+            className="hero-name pointer-events-none relative mt-5 w-full px-(--pad) md:mt-7"
+          >
+            {nameWords.map((word, index) => {
+              const start = charOffset;
+              charOffset += word.length;
 
-          {/* <p className="text-lg md:text-xl text-muted-foreground mb-3 short:mb-2 max-w-2xl mx-auto text-balance">
+              return (
+                <span
+                  key={word}
+                  data-hero-word
+                  className="block will-change-transform md:inline-block md:not-last:mr-[0.2em]"
+                >
+                  <Split text={word} by="char" start={start} />
+                </span>
+              );
+            })}
+          </h1>
+        </div>
+
+        <div className="shell mt-[clamp(1rem,2.5vh,1.75rem)] flex flex-wrap items-center justify-between gap-x-12 gap-y-5">
+          <div>
+            <p
+              data-hero="fade"
+              style={order(1)}
+              className="font-display text-[clamp(1.4rem,2.4vw,2.1rem)] leading-tight font-bold tracking-tight"
+            >
+              {dictionary.hero.role}
+            </p>
+
+            {/* <p className="text-lg md:text-xl text-muted-foreground mb-3 short:mb-2 max-w-2xl mx-auto text-balance">
             {dictionary.hero.subtitle}
           </p> */}
 
-          {/* <p className="text-sm text-muted-foreground mb-8 short:mb-4 text-balance">
+            {/* <p className="text-sm text-muted-foreground mb-8 short:mb-4 text-balance">
             <MapPin className="inline h-4 w-4 mr-1.5 align-text-bottom" />
             {dictionary.hero.currentlyAt} {currentExperience.company}
           </p> */}
-
-          <div className="flex flex-col sm:flex-row gap-4 short:gap-3 justify-center items-center mb-6 short:mb-3">
-            <Button
-              size="lg"
-              className="h-11 bg-primary hover:bg-primary/90 text-primary-foreground"
-              onClick={() => scrollToSection(sectionIds.projects)}
-            >
-              {dictionary.hero.primaryCta}
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="h-11 border-primary dark:border-primary text-primary-text hover:bg-primary hover:text-primary-foreground transition-colors duration-300 bg-transparent"
-            >
-              <a href="/Davi Peterson.pdf" download>
-                {dictionary.hero.secondaryCta}
-              </a>
-            </Button>
           </div>
 
-          <div className="flex justify-center gap-2">
-            <a
-              href="https://github.com/daviPeter07"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={dictionary.common.github}
-              className="inline-flex size-11 items-center justify-center text-muted-foreground hover:text-primary-text transition-colors"
+          <div data-hero="fade" style={order(2)} className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-magnetic
+              onClick={() => scrollToTarget(sectionIds.projects)}
+              className="btn btn-primary"
             >
-              <Github className="h-6 w-6" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/davipeterson/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="inline-flex size-11 items-center justify-center text-muted-foreground hover:text-primary-text transition-colors"
-            >
-              <Linkedin className="h-6 w-6" />
-            </a>
-            <a
-              href={mailHref}
-              aria-label={dictionary.common.sendEmail}
-              className="inline-flex size-11 items-center justify-center text-muted-foreground hover:text-primary-text transition-colors"
-            >
-              <Mail className="h-6 w-6" />
+              {dictionary.hero.primaryCta}
+              <ArrowDown aria-hidden="true" className="size-4" />
+            </button>
+            <a href="/Davi Peterson.pdf" download data-magnetic className="btn btn-ghost">
+              {dictionary.hero.secondaryCta}
+              <Download aria-hidden="true" className="size-4" />
             </a>
           </div>
         </div>
       </div>
-
-      <button
-        onClick={() => scrollToSection(sectionIds.about)}
-        aria-label={dictionary.common.scrollDown}
-        className="absolute bottom-6 left-1/2 flex short:hidden size-11 transform -translate-x-1/2 items-center justify-center animate-bounce"
-      >
-        <ArrowDown className="h-6 w-6 text-primary-text" />
-      </button>
     </section>
   );
 }

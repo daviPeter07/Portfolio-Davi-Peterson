@@ -1,118 +1,139 @@
 'use client';
 
-import { Github, Linkedin, Mail, Heart, ArrowUp } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowUp, ArrowUpRight, Heart } from 'lucide-react';
 import { useI18n } from '@/src/components/i18n-provider';
 import { sectionIds, type SectionId } from '@/src/constants/section-ids';
+import { gsap, MOTION_QUERY, useGSAP } from '@/src/lib/motion';
+import { scrollToTarget } from '@/src/lib/scroll';
+
+const quickLinks: SectionId[] = [
+  sectionIds.home,
+  sectionIds.about,
+  sectionIds.projects,
+  sectionIds.contact,
+];
 
 export function Footer() {
   const { dictionary } = useI18n();
+  const rootRef = useRef<HTMLElement>(null);
 
-  const scrollToSection = (sectionId: SectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  // O nome em contorno vai se enchendo de laranja conforme o fim da página se aproxima
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(MOTION_QUERY, () => {
+        gsap.fromTo(
+          '[data-footer-fill]',
+          { clipPath: 'inset(0 100% 0 0)' },
+          {
+            clipPath: 'inset(0 0% 0 0)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: rootRef.current,
+              start: 'top 85%',
+              end: 'bottom bottom',
+              scrub: true,
+            },
+          }
+        );
+      });
+    },
+    { scope: rootRef }
+  );
 
   const mailHref = `mailto:davipetersondev173@gmail.com?subject=${encodeURIComponent(
     dictionary.footer.mailSubject
   )}&body=${encodeURIComponent(dictionary.footer.mailBody)}`;
 
+  const socialLinks = [
+    { label: dictionary.common.github, href: 'https://github.com/daviPeter07', external: true },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/davipeterson/', external: true },
+    { label: dictionary.common.sendEmail, href: mailHref, external: false },
+  ];
+
   return (
-    <footer className="bg-card border-t">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 place-items-center text-center">
-          {/* Brand */}
-          <div>
-            <h3 className="text-xl font-bold text-primary-text mb-4">{dictionary.common.siteName}</h3>
-            <p className="text-muted-foreground leading-relaxed max-w-md">
+    <footer ref={rootRef} className="overflow-hidden border-t border-(--line)">
+      <div className="shell pt-[clamp(3rem,6vw,5rem)] pb-8">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <h3 className="font-display text-2xl font-bold tracking-tight">
+              {dictionary.common.siteName}
+              <span className="text-primary-text">.</span>
+            </h3>
+            <p className="mt-3 max-w-sm leading-relaxed text-muted-foreground">
               {dictionary.footer.description}
             </p>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4">{dictionary.footer.quickLinks}</h4>
-            <ul className="space-y-2">
-              <li>
-                <button
-                  onClick={() => scrollToSection(sectionIds.home)}
-                  className="text-muted-foreground hover:text-primary-text transition-colors"
-                >
-                  {dictionary.nav.home}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection(sectionIds.about)}
-                  className="text-muted-foreground hover:text-primary-text transition-colors"
-                >
-                  {dictionary.nav.about}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection(sectionIds.projects)}
-                  className="text-muted-foreground hover:text-primary-text transition-colors"
-                >
-                  {dictionary.nav.projects}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection(sectionIds.contact)}
-                  className="text-muted-foreground hover:text-primary-text transition-colors"
-                >
-                  {dictionary.nav.contact}
-                </button>
-              </li>
+          <div className="md:col-span-3">
+            <h4 className="label mb-3 text-muted-foreground">{dictionary.footer.quickLinks}</h4>
+            <ul>
+              {quickLinks.map((id) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToTarget(id)}
+                    className="link-line min-h-9 cursor-pointer transition-colors duration-300 hover:text-primary-text"
+                  >
+                    {dictionary.nav[id]}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4">{dictionary.footer.social}</h4>
-            <div className="flex justify-center space-x-4">
-              <a
-                href="https://github.com/daviPeter07"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={dictionary.common.github}
-                className="size-11 bg-muted rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                <Github className="h-5 w-5" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/davipeterson/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="size-11 bg-muted rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a
-                href={mailHref}
-                aria-label={dictionary.common.sendEmail}
-                className="size-11 bg-muted rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                <Mail className="h-5 w-5" />
-              </a>
-            </div>
+          <div className="md:col-span-3">
+            <h4 className="label mb-3 text-muted-foreground">{dictionary.footer.social}</h4>
+            <ul>
+              {socialLinks.map(({ label, href, external }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="link-line inline-flex min-h-9 items-center gap-1 transition-colors duration-300 hover:text-primary-text"
+                  >
+                    {label}
+                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Rodapé final */}
-        <div className="border-t mt-8 pt-8 text-center relative flex flex-col items-center gap-4">
-          <p className="text-muted-foreground flex items-center justify-center gap-2">
-            {dictionary.footer.madeWith} <Heart className="h-4 w-4 text-red-500" />{' '}
+        <p
+          aria-hidden="true"
+          className="display relative mt-[clamp(2rem,5vw,4rem)] w-fit text-[10.3vw] leading-[0.9] whitespace-nowrap select-none"
+        >
+          <span className="outline-text">{dictionary.common.siteName}</span>
+          <span
+            data-footer-fill
+            className="absolute inset-0 text-primary motion-reduce:hidden"
+            style={{ clipPath: 'inset(0 100% 0 0)' }}
+          >
+            {dictionary.common.siteName}
+          </span>
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-(--line) pt-6 pr-24">
+          <p className="label flex flex-wrap items-center gap-2 text-muted-foreground">
+            {dictionary.footer.madeWith} <Heart className="size-3.5 text-red-500" />{' '}
             {dictionary.footer.andCoffee} {dictionary.common.siteName} © {new Date().getFullYear()}
           </p>
-          
+
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="text-sm font-medium text-muted-foreground hover:text-primary-text transition-colors flex items-center justify-center gap-1"
+            type="button"
+            data-magnetic
+            onClick={() => scrollToTarget(0)}
+            className="label group inline-flex min-h-11 cursor-pointer items-center gap-2 text-muted-foreground transition-colors duration-300 hover:text-primary-text"
           >
-            <ArrowUp className="h-4 w-4" />
             {dictionary.common.backToTop}
+            <ArrowUp
+              aria-hidden="true"
+              className="size-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-1"
+            />
           </button>
         </div>
       </div>
