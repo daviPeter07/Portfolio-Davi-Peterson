@@ -11,20 +11,18 @@ export const size = {
 
 export const contentType = 'image/png';
 
-const SITE_HOST = 'davi-peterson.vercel.app';
-
 // Cores do tema escuro do site
 const BACKGROUND = '#0a0a0a';
 const FOREGROUND = '#fafafa';
-const MUTED = '#a3a3a3';
 const ORANGE = '#e87d4a';
 
-const PHOTO_WIDTH = 504;
+const PHOTO_SIZE = 228;
 
-// Linhas onduladas do fundo do site, bem discretas, só na área do texto
-const WAVES = Array.from({ length: 8 }, (_, row) => {
-  const baseY = 60 + row * 78;
-  const points = Array.from({ length: 30 }, (_, step) => {
+// Linhas onduladas do fundo do site, bem discretas. As alturas foram escolhidas para
+// nenhuma linha passar por trás do nome ou do cargo
+const WAVE_ROWS = [34, 104, 174, 244, 574, 618];
+const WAVES = WAVE_ROWS.map((baseY, row) => {
+  const points = Array.from({ length: 48 }, (_, step) => {
     const x = step * 26;
     const y = baseY + Math.sin(x * 0.006 + row * 0.7) * 16 + Math.sin(x * 0.015 + row * 1.4) * 6;
     return `${step === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`;
@@ -36,7 +34,7 @@ type ImageProps = {
   params: Promise<{ locale: string }> | { locale: string };
 };
 
-// Imagem que aparece quando o link do portfólio é compartilhado: nome, cargo e foto
+// Imagem que aparece quando o link do portfólio é compartilhado: foto, nome e cargo
 export default async function Image({ params }: ImageProps) {
   const { locale } = await params;
   const dictionary = await getDictionary(hasLocale(locale) ? locale : defaultLocale);
@@ -49,13 +47,15 @@ export default async function Image({ params }: ImageProps) {
     readFile(join(process.cwd(), 'public/davi-peterson.jpg')),
   ]);
   const photoSrc = `data:image/jpeg;base64,${photo.toString('base64')}`;
-  const [firstName, ...rest] = dictionary.common.siteName.split(' ');
 
   return new ImageResponse(
     <div
       style={{
         position: 'relative',
         display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
         width: '100%',
         height: '100%',
         backgroundColor: BACKGROUND,
@@ -65,9 +65,9 @@ export default async function Image({ params }: ImageProps) {
       }}
     >
       <svg
-        width={size.width - PHOTO_WIDTH}
+        width={size.width}
         height={size.height}
-        viewBox={`0 0 ${size.width - PHOTO_WIDTH} ${size.height}`}
+        viewBox={`0 0 ${size.width} ${size.height}`}
         style={{ position: 'absolute', top: 0, left: 0 }}
       >
         {WAVES.map((path) => (
@@ -75,59 +75,33 @@ export default async function Image({ params }: ImageProps) {
         ))}
       </svg>
 
-      <div
-        style={{
-          display: 'flex',
-          flex: 1,
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '64px 0 68px 72px',
-        }}
-      >
-        <div style={{ display: 'flex', fontSize: 24, letterSpacing: 1, color: MUTED }}>
-          {SITE_HOST}
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              fontSize: 98,
-              fontWeight: 800,
-              lineHeight: 0.92,
-              letterSpacing: -3,
-              textTransform: 'uppercase',
-            }}
-          >
-            <div style={{ display: 'flex' }}>{firstName}</div>
-            <div style={{ display: 'flex' }}>
-              {rest.join(' ')}
-              <span style={{ color: ORANGE }}>.</span>
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: 'flex',
-              marginTop: 30,
-              fontSize: 36,
-              color: ORANGE,
-            }}
-          >
-            {dictionary.common.role}
-          </div>
-        </div>
-      </div>
-
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={photoSrc}
         alt=""
-        width={PHOTO_WIDTH}
-        height={size.height}
-        style={{ objectFit: 'cover' }}
+        width={PHOTO_SIZE}
+        height={PHOTO_SIZE}
+        style={{ objectFit: 'cover', borderRadius: PHOTO_SIZE / 2 }}
       />
+
+      <div
+        style={{
+          display: 'flex',
+          marginTop: 40,
+          fontSize: 104,
+          fontWeight: 800,
+          lineHeight: 1,
+          letterSpacing: -3,
+          textTransform: 'uppercase',
+        }}
+      >
+        {dictionary.common.siteName}
+        <span style={{ color: ORANGE }}>.</span>
+      </div>
+
+      <div style={{ display: 'flex', marginTop: 18, fontSize: 38, color: ORANGE }}>
+        {dictionary.common.role}
+      </div>
     </div>,
     {
       ...size,
