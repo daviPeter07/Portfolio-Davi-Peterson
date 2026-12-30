@@ -1,5 +1,8 @@
 export type TechItem = { name: string; logo: string };
 
+// Logos escuros que precisam ser invertidos no tema escuro
+export const invertInDark = ['Prisma', 'Kafka', 'AI SDK', 'Vercel', 'Render'];
+
 export const frontendUI: TechItem[] = [
   {
     name: 'Next',
@@ -23,6 +26,10 @@ export const backendAPIs: TechItem[] = [
   {
     name: 'Node',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
+  },
+  {
+    name: 'Spring Boot',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg',
   },
 ];
 
@@ -53,6 +60,10 @@ export const dataDevOps: TechItem[] = [
   {
     name: 'RabbitMQ',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rabbitmq/rabbitmq-original.svg',
+  },
+  {
+    name: 'Kafka',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg',
   },
   {
     name: 'MiniIO',
@@ -87,7 +98,7 @@ export const aiAgents: TechItem[] = [
   },
   {
     name: 'n8n',
-    logo: 'https://cdn.simpleicons.org/n8n',
+    logo: '/n8n.svg',
   },
   {
     name: 'Spec Driven Development',
@@ -124,12 +135,14 @@ export const techResources: Record<string, { url: string }> = {
   Angular: { url: 'https://angular.dev/overview' },
   Nest: { url: 'https://docs.nestjs.com/' },
   Node: { url: 'https://nodejs.org/en/docs' },
+  'Spring Boot': { url: 'https://docs.spring.io/spring-boot/' },
   Golang: { url: 'https://go.dev/doc/' },
   Postgres: { url: 'https://www.postgresql.org/docs/' },
   Prisma: { url: 'https://www.prisma.io/docs' },
   Redis: { url: 'https://redis.io/docs/latest' },
   Docker: { url: 'https://docs.docker.com' },
   RabbitMQ: { url: 'https://www.rabbitmq.com/docs' },
+  Kafka: { url: 'https://kafka.apache.org/documentation/' },
   Microserviços: { url: 'https://microservices.io/' },
   MiniIO: { url: 'https://min.io/docs/minio/linux/index.html' },
   'Cloudflare R2': { url: 'https://developers.cloudflare.com/r2/' },
