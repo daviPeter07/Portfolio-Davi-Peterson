@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, type CSSProperties } from 'react';
 import Image from 'next/image';
-import { ArrowDown, Download, MapPin } from 'lucide-react';
+import { ArrowDown, MapPin } from 'lucide-react';
 import { LineField } from '@/src/components/effects/line-field';
 import { Split } from '@/src/components/effects/split';
 import { useI18n } from '@/src/components/i18n-provider';
+import { ResumeDialog } from '@/src/components/resume-dialog';
 import { experiences } from '@/src/constants/experiences';
 import { sectionIds } from '@/src/constants/section-ids';
 import { FINE_POINTER_QUERY, gsap, MOTION_QUERY, useGSAP } from '@/src/lib/motion';
@@ -205,10 +206,7 @@ export function HeroSection() {
               {dictionary.hero.primaryCta}
               <ArrowDown aria-hidden="true" className="size-4" />
             </button>
-            <a href="/Davi Peterson.pdf" download data-magnetic className="btn btn-ghost">
-              {dictionary.hero.secondaryCta}
-              <Download aria-hidden="true" className="size-4" />
-            </a>
+            <ResumeDialog />
           </div>
         </div>
       </div>

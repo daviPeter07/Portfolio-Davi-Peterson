@@ -53,9 +53,20 @@
     "subtitle": "Crio sistemas web bem construídos e fáceis de usar com Next.js e NestJS.",
     "currentlyAt": "Atualmente na",
     "primaryCta": "Ver projetos",
-    "secondaryCta": "Baixar currículo",
+    "secondaryCta": "Ver currículo",
     "mailSubject": "Contato pelo Portfólio",
     "mailBody": "Olá, Davi! Vi seu portfólio e gostaria de conversar."
+  },
+  "resume": {
+    "title": "Currículo",
+    "description": "Leia aqui mesmo ou baixe o PDF.",
+    "download": "Baixar PDF",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduzir",
+    "close": "Fechar",
+    "pageAlt": "Currículo de Davi Peterson, página {page} de {total}",
+    "pagesOne": "{count} página",
+    "pagesOther": "{count} páginas"
   },
   "about": {
     "titleBefore": "Sobre",

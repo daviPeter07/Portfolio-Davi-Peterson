@@ -53,9 +53,20 @@
     "subtitle": "I build well-made, easy-to-use web systems with Next.js and NestJS.",
     "currentlyAt": "Currently at",
     "primaryCta": "View projects",
-    "secondaryCta": "Download resume",
+    "secondaryCta": "View resume",
     "mailSubject": "Contact from Portfolio",
     "mailBody": "Hi Davi! I saw your portfolio and would like to talk."
+  },
+  "resume": {
+    "title": "Resume",
+    "description": "Read it here or download the PDF. The resume is in Portuguese.",
+    "download": "Download PDF",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "close": "Close",
+    "pageAlt": "Davi Peterson's resume, page {page} of {total}",
+    "pagesOne": "{count} page",
+    "pagesOther": "{count} pages"
   },
   "about": {
     "titleBefore": "About",
