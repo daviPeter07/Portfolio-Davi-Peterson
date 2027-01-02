@@ -38,6 +38,13 @@ export const projects: Project[] = [
     code: 'https://github.com/Syncforge-Company/checkout-angular',
   },
   {
+    id: 'petzin',
+    kind: 'system',
+    image: '/Petzin-login.jpg',
+    technologies: ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Docker'],
+    code: 'https://github.com/daviPeter07/Petzin',
+  },
+  {
     id: 'masterMind',
     kind: 'product',
     image: '/Mastermind-saas.png',
@@ -65,7 +72,7 @@ export const projects: Project[] = [
     kind: 'site',
     image: '/Syncforge-landingpage.jpg',
     technologies: ['TypeScript', 'Next.js', 'Tailwind'],
-    demo: 'https://syncforge-business.vercel.app/',
+    demo: 'https://syncforge.app.br/',
   },
   {
     id: 'contaCloud',
@@ -102,6 +109,13 @@ export const projects: Project[] = [
     technologies: ['TypeScript', 'Next.js', 'PostgreSQL', 'Prisma', 'Tailwind'],
     demo: 'https://quely-blog.vercel.app/',
     code: 'https://github.com/daviPeter07/alice-blog',
+  },
+  {
+    id: 'daviPKit',
+    kind: 'personal',
+    icon: 'Terminal',
+    technologies: ['Go', 'TypeScript', 'Cobra', 'Huh'],
+    code: 'https://github.com/daviPeter07/daviPKit',
   },
 /*   {
     id: 'mentorIA',

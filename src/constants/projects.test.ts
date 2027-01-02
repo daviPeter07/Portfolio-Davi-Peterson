@@ -23,9 +23,9 @@ describe('projects', () => {
       projects.filter((project) => project.kind === kind).map(({ id }) => id);
 
     expect(idsOf('product')).toEqual(['operis', 'masterMind', 'contaCloud', 'residuum']);
-    expect(idsOf('system')).toEqual(['billingGateway', 'paymentCheckout']);
+    expect(idsOf('system')).toEqual(['billingGateway', 'paymentCheckout', 'petzin']);
     expect(idsOf('site')).toEqual(['dgComputerSite', 'espacoDaVivi', 'syncForge', 'maucco']);
-    expect(idsOf('personal')).toEqual(['leaf', 'quelyBlog']);
+    expect(idsOf('personal')).toEqual(['leaf', 'quelyBlog', 'daviPKit']);
   });
 
   it('links Operis to its live page only, since its code is closed', () => {
