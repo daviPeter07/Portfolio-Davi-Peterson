@@ -55,21 +55,24 @@ export function Header() {
     };
   }, [isMenuOpen]);
 
-  // A seção que cruza o meio da tela é a que fica marcada no menu
+  // Fica marcada no menu a última seção que já passou do meio da tela. O observer só avisa
+  // que alguma cruzou a linha: no desktop o hero é sticky e nunca sai da tela, então
+  // esperar ele "entrar" de novo deixava "Sobre" marcado ao voltar para o topo
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveSection(entry.target.id as SectionId);
-        }
-      },
-      { rootMargin: '-45% 0px -55% 0px' }
-    );
+    const sections = navSections
+      .map((id) => document.getElementById(id))
+      .filter((section) => section !== null);
 
-    for (const id of navSections) {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    }
+    const updateActiveSection = () => {
+      const line = window.innerHeight * 0.45;
+      const current = sections.findLast((section) => section.getBoundingClientRect().top <= line);
+      setActiveSection((current?.id as SectionId) ?? sectionIds.home);
+    };
+
+    const observer = new IntersectionObserver(updateActiveSection, {
+      rootMargin: '-45% 0px -55% 0px',
+    });
+    sections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
   }, []);

@@ -169,7 +169,8 @@ export function HeroSection() {
                   data-hero-word
                   className="block will-change-transform md:inline-block md:not-last:mr-[0.2em]"
                 >
-                  <Split text={word} by="char" start={start} />
+                  {/* O espaço não aparece na tela, mas separa nome e sobrenome para os buscadores */}
+                  <Split text={word} by="char" start={start} />{' '}
                 </span>
               );
             })}

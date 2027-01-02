@@ -35,6 +35,10 @@ export const backendAPIs: TechItem[] = [
 
 export const coreLanguages: TechItem[] = [
   {
+    name: 'Java',
+    logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg',
+  },
+  {
     name: 'Golang',
     logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg',
   },
@@ -136,6 +140,7 @@ export const techResources: Record<string, { url: string }> = {
   Nest: { url: 'https://docs.nestjs.com/' },
   Node: { url: 'https://nodejs.org/en/docs' },
   'Spring Boot': { url: 'https://docs.spring.io/spring-boot/' },
+  Java: { url: 'https://dev.java/learn/' },
   Golang: { url: 'https://go.dev/doc/' },
   Postgres: { url: 'https://www.postgresql.org/docs/' },
   Prisma: { url: 'https://www.prisma.io/docs' },
