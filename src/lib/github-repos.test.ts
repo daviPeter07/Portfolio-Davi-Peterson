@@ -201,7 +201,7 @@ describe('excludeFeaturedRepos', () => {
     const names = excludeFeaturedRepos([
       repo({ name: 'leaf' }),
       repo({ name: 'Operis-Saas' }),
-      repo({ name: 'Landing', homepage: 'https://syncforge-business.vercel.app' }),
+      repo({ name: 'Landing', homepage: 'https://syncforge.app.br' }),
       repo({ name: 'notes-app' }),
     ]).map(({ name }) => name);
 

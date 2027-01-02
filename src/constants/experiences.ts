@@ -23,7 +23,7 @@ export const experiences: Experience[] = [
     id: 'syncForge',
     company: 'SyncForge',
     location: 'Manaus, AM',
-    url: 'https://syncforge-business.vercel.app/',
+    url: 'https://syncforge.app.br/',
     isCurrent: true,
   },
   {
