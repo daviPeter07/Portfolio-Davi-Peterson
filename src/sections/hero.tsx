@@ -124,11 +124,13 @@ export function HeroSection() {
 
   let charOffset = 0;
 
+  // O Google abre a página numa tela de celular muito alta e sem rolar. Sem o limite de altura
+  // abaixo de lg, o hero ocupava essa tela inteira e escondia o resto do conteúdo
   return (
     <section
       id={sectionIds.home}
       ref={rootRef}
-      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-background pt-20 pb-[clamp(1.25rem,3vh,2.25rem)] tall:sticky tall:top-0 tall:h-svh"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-background pt-20 pb-[clamp(1.25rem,3vh,2.25rem)] max-lg:min-h-[min(100svh,70rem)] tall:sticky tall:top-0 tall:h-svh"
     >
       <div data-hero-inner className="relative isolate flex min-h-0 flex-1 flex-col bg-background">
         <LineField className="absolute inset-0 -z-10" />
