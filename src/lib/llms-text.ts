@@ -32,7 +32,7 @@ export function getLlmsText(dictionary: Dictionary) {
 
   return `# Davi Peterson
 
-> Davi Peterson é desenvolvedor de software full stack em Manaus, Amazonas, Brasil, e fundador da SyncForge. Trabalha com Next.js, NestJS, Angular e Go, da interface à publicação em produção.
+> Davi Peterson é desenvolvedor de software full stack em Manaus, Amazonas, Brasil, e fundador da SyncForge. Trabalha com Next.js, NestJS, Angular, Java e Go, da interface à publicação em produção.
 
 Não confundir com David Peterson, jogador de beisebol dos Estados Unidos. São pessoas diferentes, e o nome aqui é Davi, sem o "d" no final.
 
