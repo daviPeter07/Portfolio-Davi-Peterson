@@ -28,7 +28,7 @@ Single-page, multi-language portfolio on Next.js 15 (App Router), React 19, Tail
 - `[locale]/layout.tsx` loads the dictionary on the server and passes it to `I18nProvider`. Client components read it with `useI18n()`.
 - `src/lib/i18n-config.ts` is safe to import anywhere. `src/lib/i18n.ts` is `server-only`; client code may only import types from it.
 - `pt.json` is the source of the `Dictionary` type, so all three locale files must keep the same shape.
-- Adding a locale touches `i18n-config.ts`, the loaders in `i18n.ts`, the `alternates` in `layout.tsx`, the JSON files, and `getDictionary` in `src/app/api/chat/route.ts`.
+- Adding a locale touches `i18n-config.ts`, the loaders in `i18n.ts`, the `alternates` in `layout.tsx`, `public/sitemap.xml`, the links in `src/lib/llms-text.ts`, the JSON files, and `getDictionary` in `src/app/api/chat/route.ts`.
 
 ### Content model
 
@@ -70,7 +70,8 @@ Constraints that are easy to break:
 - Scroll animations: elements with `data-reveal` start hidden in their Tailwind classes and are revealed by `useReveal` (called in `PortfolioPage`), which sets `data-revealed="true"`. Without the hook running they stay invisible.
 - The contact form sends through EmailJS from the browser (`src/sections/contact.tsx`).
 - The resume button in the hero opens `src/components/resume-dialog.tsx`, which shows the pages as images from `public/resume/` and offers the PDF download. After replacing `public/Davi Peterson.pdf`, run `pnpm resume:preview`; `src/constants/resume.test.ts` fails while the preview is older than the PDF.
-- `public/sitemap.xml` and `public/robots.txt` are static files.
+- `public/sitemap.xml` and `public/robots.txt` are static files. The sitemap lists one URL per locale.
+- `/llms.txt` (`src/lib/llms-text.ts`) and the JSON-LD (`src/lib/structured-data.ts`) are built from the constants and the dictionaries. Both are public, so they only carry facts already on the page.
 
 ## Environment variables
 

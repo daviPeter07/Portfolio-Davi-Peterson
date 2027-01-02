@@ -16,6 +16,8 @@ import {
   locales,
   type Locale,
 } from '@/src/lib/i18n';
+import { getStructuredData } from '@/src/lib/structured-data';
+import { siteUrl } from '@/src/constants/site';
 import '../globals.css';
 
 // Títulos: fonte variável em peso e largura, usada nos efeitos do nome
@@ -25,8 +27,6 @@ const archivo = Archivo({
   variable: '--font-archivo',
   display: 'swap',
 });
-
-const siteUrl = 'https://davi-peterson.vercel.app';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -73,6 +73,7 @@ export async function generateMetadata({
       title: dictionary.metadata.title,
       description: dictionary.metadata.description,
       url: `/${locale}`,
+      siteName: dictionary.common.siteName,
       type: 'website',
       locale: localeToOpenGraph[locale],
     },
@@ -92,16 +93,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   }
 
   const dictionary = await getDictionary(locale);
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Davi Peterson',
-    url: `${siteUrl}/${locale}`,
-    image: '/davi-peterson.jpg',
-    email: 'mailto:davipetersondev173@gmail.com',
-    sameAs: ['https://www.linkedin.com/in/davipeterson/', 'https://github.com/daviPeter07'],
-    jobTitle: dictionary.metadata.jobTitle,
-  };
+  const structuredData = getStructuredData(dictionary, locale);
 
   return (
     <html
@@ -127,7 +119,7 @@ html {
         </ThemeProvider>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </body>
     </html>
