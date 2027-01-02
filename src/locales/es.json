@@ -315,6 +315,14 @@
         "title": "Residuum",
         "description": "Plataforma de logística inversa y economía circular que conecta a quien quiere desechar residuos con quien los recolecta, con búsqueda de puntos de recolección en el mapa."
       },
+      "petzin": {
+        "title": "PetzIn",
+        "description": "Desafío de desarrollo en el que me enfoqué principalmente en la arquitectura. Es un sistema para un hotel de mascotas, con registro de dueños y animales, historial médico y reservas. La API está dividida en módulos por tema, los tokens de acceso quedan fuera del alcance del navegador y la base de datos impide reservas superpuestas en el mismo canil, incluso con solicitudes simultáneas."
+      },
+      "daviPKit": {
+        "title": "daviPKit",
+        "description": "Herramienta de terminal en Go para empezar y hacer crecer proyectos. Crea la base en Next.js, Vue o Angular con API en NestJS, Spring Boot o FastAPI, ya con base de datos, pruebas e inicio de sesión opcional. En proyectos existentes, agrega componentes de pantalla y reglas para agentes de IA."
+      },
       "leaf": {
         "title": "Leaf",
         "description": "App móvil de seguimiento de lectura inspirada en Strava. Registra páginas, tiempo y ritmo de cada sesión, muestra el resumen de la semana y genera una imagen con las métricas para compartir en las historias. Los datos se guardan solo en el dispositivo."
